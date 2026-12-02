@@ -1,0 +1,52 @@
+require('dotenv').config();
+const express = require('express');
+const cors = require('cors');
+const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
+const { MongoClient } = require('mongodb');
+const path = require('path');
+const app = express();
+app.use(cors()); app.use(express.json({limit:'2mb'}));
+const PORT = process.env.PORT || 3000;
+let projects, admins, messages;
+const DEFAULT = require('./data/projects.json').projects;
+async function start(){
+ if(!process.env.MONGODB_URI || !process.env.JWT_SECRET || !process.env.ADMIN_USERNAME || !process.env.ADMIN_PASSWORD_HASH) throw new Error('Missing required environment variables. See .env.example');
+ const client = new MongoClient(process.env.MONGODB_URI); await client.connect();
+ const db=client.db(process.env.DB_NAME || 'miskun_main_website'); projects=db.collection('projects'); admins=db.collection('admins'); messages=db.collection('messages');
+ if(await projects.countDocuments()===0) await projects.insertMany(DEFAULT.map(p=>({...p, _id:p.id})));
+ if(await admins.countDocuments()===0) await admins.insertOne({username:process.env.ADMIN_USERNAME,passwordHash:process.env.ADMIN_PASSWORD_HASH});
+}
+function auth(req,res,next){const h=req.headers.authorization||'';try{req.admin=jwt.verify(h.replace(/^Bearer\s+/i,''),process.env.JWT_SECRET);next();}catch(e){res.status(401).json({error:'Please sign in again.'});}}
+app.post('/api/auth/login',async(req,res)=>{const {username,password}=req.body||{};const a=await admins.findOne({username});if(!a||!(await bcrypt.compare(String(password||''),a.passwordHash)))return res.status(401).json({error:'Incorrect username or password.'});res.json({token:jwt.sign({username:a.username},process.env.JWT_SECRET,{expiresIn:'12h'})});});
+app.get('/api/projects',async(req,res)=>{const list=await projects.find({published:{$ne:false}},{projection:{_id:0}}).toArray();res.json({projects:list});});
+app.get('/api/admin/projects',auth,async(req,res)=>{res.json({projects:await projects.find({},{projection:{_id:0}}).toArray()});});
+// Public visitors can submit a message; only authenticated admin can read or delete messages.
+app.post('/api/messages',async(req,res)=>{
+ const body=req.body||{};
+ const name=String(body.name||'').trim().slice(0,100);
+ const email=String(body.email||'').trim().slice(0,160);
+ const message=String(body.message||'').trim().slice(0,5000);
+ if(!name||!email||!message) return res.status(400).json({error:'Please complete all fields.'});
+ if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return res.status(400).json({error:'Please enter a valid email address.'});
+ const doc={name,email,message,createdAt:new Date(),read:false};
+ await messages.insertOne(doc);
+ res.status(201).json({success:true,message:'Your message has been sent.'});
+});
+app.get('/api/admin/messages',auth,async(req,res)=>{
+ const list=await messages.find({}).sort({createdAt:-1}).limit(500).toArray();
+ res.json({messages:list.map(m=>({...m,id:String(m._id),_id:undefined}))});
+});
+app.delete('/api/admin/messages/:id',auth,async(req,res)=>{
+ const {ObjectId}=require('mongodb');
+ if(!ObjectId.isValid(req.params.id)) return res.status(400).json({error:'Invalid message ID.'});
+ await messages.deleteOne({_id:new ObjectId(req.params.id)});
+ res.json({success:true});
+});
+
+app.post('/api/admin/projects',auth,async(req,res)=>{const p=req.body||{};if(!p.name||!p.category||!p.liveUrl)return res.status(400).json({error:'Name, category and live URL are required.'});p.id=p.id||`${String(p.name).toLowerCase().replace(/[^a-z0-9]+/g,'-')}-${Date.now().toString(36)}`;p.isCore=false;p.updatedAt=Date.now();await projects.insertOne({...p,_id:p.id});res.status(201).json({project:p});});
+app.put('/api/admin/projects/:id',auth,async(req,res)=>{const id=req.params.id;const old=await projects.findOne({_id:id});if(!old)return res.status(404).json({error:'Project not found.'});const p={...old,...req.body,id,_id:id,isCore:!!old.isCore,updatedAt:Date.now()};await projects.replaceOne({_id:id},p);delete p._id;res.json({project:p});});
+app.delete('/api/admin/projects/:id',auth,async(req,res)=>{if(req.params.id==='miskun-electronics')return res.status(403).json({error:'The core project cannot be deleted.'});await projects.deleteOne({_id:req.params.id});res.json({success:true});});
+app.patch('/api/admin/projects/:id/publish',auth,async(req,res)=>{await projects.updateOne({_id:req.params.id},{$set:{published:!!req.body.published,updatedAt:Date.now()}});res.json({success:true});});
+app.use(express.static(path.join(__dirname)));
+start().then(()=>app.listen(PORT,()=>console.log(`MISKUN MAIN API running on ${PORT}`))).catch(e=>{console.error(e);process.exit(1)});

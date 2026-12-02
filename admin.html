@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Admin Dashboard — MISKUN</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#09121f">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin">
+  <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <div class="app">
+    <!-- ===== Sidebar ===== -->
+    <aside class="sidebar glass" id="sidebar" aria-label="Admin navigation">
+      <div class="side-top">
+        <a href="index.html" class="brand" aria-label="MISKUN website">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V6l7 8 7-8v13"/></svg></span>
+          <span class="brand-name">MISKUN</span>
+        </a>
+        <button class="icon-btn side-close" id="side-close" aria-label="Close menu"><i data-icon="close"></i></button>
+      </div>
+      <nav class="side-nav">
+        <a href="#dashboard" data-view="dashboard"><i data-icon="home"></i>Dashboard</a>
+        <a href="#projects" data-view="projects"><i data-icon="folder"></i>Projects <span class="count" id="nav-count">1</span></a>\n        <a href="#messages" data-view="messages"><i data-icon="mail"></i>Messages</a>
+        <a href="#analytics" data-view="analytics"><i data-icon="chart"></i>Analytics</a>
+        <a href="#settings" data-view="settings"><i data-icon="gear"></i>Settings</a>
+      </nav>
+      <div class="side-bottom">
+        <a href="index.html" class="side-link"><i data-icon="globe"></i>View website</a>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <!-- ===== Content ===== -->
+    <div class="content">
+      <header class="topbar glass">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu"><i data-icon="menu"></i></button>
+        <div class="titles">
+          <h1 id="page-title">Hi, MISKUN Admin 👋</h1>
+          <p id="page-sub">Welcome to your workspace</p>
+        </div>
+        <div class="top-actions">
+          <button class="btn btn-sm" id="logout-btn" type="button">Log out</button>
+          <button class="btn btn-primary btn-sm" id="top-new"><i data-icon="plus"></i><span>New project</span></button>
+        </div>
+      </header>
+
+      <main>
+        <!-- DASHBOARD -->
+        <section class="view" id="view-dashboard">
+          <div class="glass-soft banner hidden" id="dirty-banner">
+            <i data-icon="bell"></i>
+            <p><b>Database changes are saved and published immediately.</b> Your changes are saved to the database and shared with all visitors.</p>
+            <button class="btn btn-sm hidden" id="banner-export"><i data-icon="download"></i>Export now</button>
+          </div>
+          <div class="stat-grid" id="dash-stats"></div>
+          <div class="dash-grid">
+            <div class="glass card">
+              <div class="card-head"><h2>Recent projects</h2><a class="link" href="#projects">Manage all →</a></div>
+              <div id="dash-recent"></div>
+            </div>
+            <div class="stack">
+              <div class="glass card">
+                <div class="card-head"><h2>Quick actions</h2></div>
+                <div class="actions-col">
+                  <button class="btn" id="qa-new"><i data-icon="plus"></i>Add a project</button>
+                  <a class="btn" href="index.html#projects" target="_blank" rel="noopener"><i data-icon="external"></i>Open live website</a>
+                  <button class="btn hidden" id="qa-export"><i data-icon="download"></i>Export projects.json</button>
+                </div>
+              </div>
+              <div class="glass card">
+                <div class="card-head"><h2>Recent activity</h2></div>
+                <div id="dash-activity"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="view hidden" id="view-projects">
+          <div class="toolbar">
+            <label class="search"><span class="sr-only">Search projects</span><i data-icon="search"></i><input class="input" id="p-search" type="search" placeholder="Search projects…" autocomplete="off"></label>
+            <select class="select" id="p-filter" aria-label="Filter projects">
+              <option value="all">All projects</option>
+              <option value="published">Published</option>
+              <option value="draft">Drafts</option>
+            </select>
+            <button class="btn btn-primary" id="p-new"><i data-icon="plus"></i>New project</button>
+          </div>
+          <div id="project-list" class="rows"></div>
+        </section>
+
+        <!-- PRIVATE CUSTOMER MESSAGES -->
+        <section class="view hidden" id="view-messages">
+          <div class="glass card">
+            <div class="card-head"><h2>Customer messages</h2><button class="btn btn-sm" id="refresh-messages" type="button">Refresh</button></div>
+            <p class="muted">These messages are private and visible only inside this authenticated Admin Dashboard.</p>
+            <div id="messages-list" class="rows"><p class="empty-sm">Loading messages…</p></div>
+          </div>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section class="view hidden" id="view-analytics">
+          <div class="stat-grid" id="an-stats"></div>
+          <div class="an-grid">
+            <div class="glass card"><div class="card-head"><h2>Technology usage</h2></div><div id="an-tech"></div></div>
+            <div class="glass card"><div class="card-head"><h2>Categories</h2></div><div id="an-cat"></div></div>
+            <div class="glass card"><div class="card-head"><h2>Publishing status</h2></div><div id="an-pub"></div></div>
+            <div class="glass card"><div class="card-head"><h2>Activity timeline</h2></div><div id="an-activity"></div></div>
+          </div>
+          <p class="note"><i data-icon="shield"></i>These figures are calculated from your real project data. Visitor traffic isn't tracked by this static site — add Cloudflare Web Analytics or Google Analytics to your hosting if you want page-view statistics.</p>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="view hidden" id="view-settings">
+          <div class="set-grid">
+            <div class="glass card">
+              <div class="card-head"><h2>Projects data</h2></div>
+              <p class="muted">Projects are stored in the MISKUN Main Website database. Changes are shared with visitors automatically.</p>
+              <div class="actions-col">
+                <button class="btn btn-primary hidden" id="s-export"><i data-icon="download"></i>Export projects.json</button>
+                <button class="btn hidden" id="s-import"><i data-icon="upload"></i>Import projects.json</button>
+                <input type="file" id="s-file" accept="application/json,.json" class="hidden">
+                <button class="btn btn-danger hidden" id="s-reset"><i data-icon="refresh"></i>Reset to MISKUN ELECTRONICS only</button>
+                <button class="btn" id="s-clearlog"><i data-icon="trash"></i>Clear activity log</button>
+              </div>
+            </div>
+            <div class="glass card">
+              <div class="card-head"><h2>How publishing works</h2></div>
+              <ol class="steps">
+                <li><b>Add or edit</b> projects in the Projects section. Use the switch to publish or hide each one.</li>
+                <li><b>Publish</b> changes are saved to the database and appear on the public website automatically.</li>
+                
+              </ol>
+              <p class="muted" style="margin-top:14px">The MISKUN ELECTRONICS website, backend and database are separate and are never touched by this dashboard.</p>
+            </div>
+            <div class="glass card">
+              <div class="card-head"><h2>About this dashboard</h2></div>
+              <ul class="about">
+                <li><span>Storage</span><b>MongoDB database</b></li>
+                <li><span>Protected project</span><b>MISKUN ELECTRONICS (cannot be deleted)</b></li>
+                <li><span>Website</span><b><a href="index.html" style="text-decoration:underline">index.html</a></b></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ===== Project form modal ===== -->
+  <div class="modal hidden" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="form-title">
+    <div class="modal-card glass">
+      <div class="modal-head">
+        <h2 id="form-title">New project</h2>
+        <button class="icon-btn" type="button" data-close aria-label="Close"><i data-icon="close"></i></button>
+      </div>
+      <form id="project-form" novalidate>
+        <input type="hidden" id="f-id">
+        <div class="form-grid">
+          <div class="field"><label for="f-name">Project name *</label><input class="input" id="f-name" required maxlength="80" placeholder="e.g. MISKUN Analytics"></div>
+          <div class="field"><label for="f-category">Category *</label><input class="input" id="f-category" required maxlength="60" placeholder="e.g. SaaS platform"></div>
+          <div class="field full"><label for="f-url">Live website URL *</label><input class="input" id="f-url" type="url" required placeholder="https://your-project.onrender.com/"></div>
+          <div class="field"><label for="f-status">Status</label><select class="select" id="f-status"></select></div>
+          <div class="field"><label for="f-theme">Cover colour</label><select class="select" id="f-theme"></select></div>
+          <div class="field full"><label for="f-summary">Short summary (shown on the card) *</label><textarea class="textarea" id="f-summary" rows="2" required maxlength="260" placeholder="One or two sentences."></textarea></div>
+          <div class="field full"><label for="f-description">Full description *</label><textarea class="textarea" id="f-description" rows="4" required placeholder="Shown on the project details page."></textarea></div>
+          <div class="field full"><label for="f-purpose">Purpose</label><textarea class="textarea" id="f-purpose" rows="2" placeholder="What problem does it solve?"></textarea></div>
+          <div class="field full"><label for="f-features">Key features (one per line)</label><textarea class="textarea" id="f-features" rows="4" placeholder="One feature per line"></textarea></div>
+          <div class="field"><label for="f-tech">Technologies (comma-separated)</label><input class="input" id="f-tech" placeholder="HTML5, CSS3, JavaScript"></div>
+          <div class="field"><label for="f-dev">Development info</label><input class="input" id="f-dev" placeholder="e.g. Hosted on Render • Active"></div>
+        </div>
+        <div class="modal-foot">
+          <label class="switch"><input type="checkbox" id="f-published" checked><span class="track"></span><em id="f-pub-label">Published on website</em></label>
+          <div class="foot-btns">
+            <button class="btn" type="button" data-close>Cancel</button>
+            <button class="btn btn-primary" type="submit" id="f-submit">Save project</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Confirm modal ===== -->
+  <div class="modal hidden" id="confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="c-title">
+    <div class="modal-card glass small">
+      <h2 id="c-title">Are you sure?</h2>
+      <p class="muted" id="c-text"></p>
+      <div class="foot-btns end">
+        <button class="btn" type="button" id="c-cancel">Cancel</button>
+        <button class="btn btn-danger" type="button" id="c-ok">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

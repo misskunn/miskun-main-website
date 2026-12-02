@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Project — MISKUN</title>
+  <meta name="theme-color" content="#09121f">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav glass" id="nav" aria-label="Main navigation">
+        <a href="index.html" class="brand" aria-label="MISKUN home">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V6l7 8 7-8v13"/></svg></span>
+          <span class="brand-name">MISKUN</span>
+        </a>
+        <div class="nav-links" id="nav-links">
+          <a href="index.html#home">Overview</a>
+          <a href="index.html#projects" class="active">Projects</a>
+          <a href="index.html#capabilities">Capabilities</a>
+        </div>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><i data-icon="menu"></i></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="detail-root">
+    <div class="glass empty" style="margin-top:40px"><p>Loading project…</p></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom"><span>© 2026 MISKUN — Main Website. All rights reserved.</span><a href="index.html#projects">← All projects</a></div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/project.js"></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MISKUN — Digital Studio &amp; Engineering Hub</title>
+  <meta name="description" content="MISKUN is a digital studio building full-stack web platforms, refined interfaces and scalable cloud systems.">
+  <meta name="theme-color" content="#09121f">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav glass" id="nav" aria-label="Main navigation">
+        <a href="index.html" class="brand" aria-label="MISKUN home">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V6l7 8 7-8v13"/></svg></span>
+          <span class="brand-name">MISKUN</span>
+        </a>
+        <div class="nav-links" id="nav-links">
+          <a href="#home" data-spy="home" class="active">Overview</a>
+          <a href="#projects" data-spy="projects">Projects</a>
+          <a href="#capabilities" data-spy="capabilities">Capabilities</a>\n          <a href="#contact" data-spy="contact">Contact</a>
+        </div>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><i data-icon="menu"></i></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO + INTRO VIDEO ================= -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="tag"><span class="live"></span>MISKUN Digital Studio &amp; Engineering Hub</span>
+          <h1>Architecting <span class="grad">next&#8209;gen digital</span> ecosystems</h1>
+          <p class="sub">Welcome to <strong>MISKUN</strong>. We engineer resilient full-stack platforms, refined user interfaces and scalable cloud architectures built for speed, clarity and precision.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#projects">Explore Projects <i data-icon="down"></i></a>
+            <a class="btn" id="hero-featured" href="project.html?id=miskun-electronics">View Featured Project <i data-icon="arrow"></i></a>
+          </div>
+          <div class="hero-chips">
+            <span class="chip">Full-stack development</span>
+            <span class="chip">Cloud deployment</span>
+            <span class="chip">Mobile-first design</span>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="video-stage glass" id="intro">
+            <div class="video-frame">
+              <span class="video-badge">MISKUN Intro</span>
+              <video id="intro-video" src="assets/miskun-intro.mp4" poster="assets/intro-poster.jpg"
+                     autoplay muted loop playsinline preload="metadata" aria-label="MISKUN introduction video">
+                Your browser does not support the video tag.
+              </video>
+              <button class="video-bigplay off" id="video-bigplay" aria-label="Play intro video"><span><i data-icon="play"></i></span></button>
+              <div class="video-controls">
+                <button class="icon-btn" id="video-toggle" aria-label="Pause video"><i data-icon="pause"></i></button>
+                <button class="icon-btn" id="video-mute" aria-label="Turn sound on"><i data-icon="mute"></i></button>
+              </div>
+            </div>
+            <div class="float-chip glass a"><span class="glow"><i data-icon="cloud"></i></span><div><b>Cloud-ready</b><small>Frontend + REST API</small></div></div>
+            <div class="float-chip glass b"><span class="glow"><i data-icon="spark"></i></span><div><b>Built with care</b><small>Fast &amp; responsive</small></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="stats" id="stats">
+          <div class="glass stat reveal"><span class="ico"><i data-icon="folder"></i></span><div><small>Live projects</small><strong id="stat-count">01</strong><span>In the MISKUN portfolio</span></div></div>
+          <div class="glass stat reveal"><span class="ico"><i data-icon="layers"></i></span><div><small>Engineering</small><strong>Full-Stack</strong><span>Frontend • REST API • Cloud DB</span></div></div>
+          <div class="glass stat reveal"><span class="ico"><i data-icon="globe"></i></span><div><small>Experience</small><strong>Mobile-First</strong><span>Android phones &amp; desktops</span></div></div>
+          <div class="glass stat reveal"><span class="ico"><i data-icon="shield"></i></span><div><small>Hosting</small><strong>Cloud Deployed</strong><span>Render production hosting</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Portfolio</span>
+            <h2>Deployed systems &amp; projects</h2>
+            <p class="lead">Open a project to read its full story, or launch the live website directly.</p>
+          </div>
+          <label class="search" id="search-wrap">
+            <span class="sr-only">Search projects</span>
+            <i data-icon="search"></i>
+            <input class="input" id="project-search" type="search" placeholder="Search projects…" autocomplete="off">
+          </label>
+        </div>
+        <div class="projects-grid" id="projects-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ================= CAPABILITIES ================= -->
+    <section class="section" id="capabilities">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Capabilities</span>
+            <h2>Engineered for performance &amp; clarity</h2>
+            <p class="lead">Every platform under the MISKUN umbrella is built with clean modular code, precise responsive design and reliable cloud deployment.</p>
+          </div>
+        </div>
+        <div class="cap-grid">
+          <article class="glass cap reveal"><div class="ico"><i data-icon="spark"></i></div><h3>Interactive UI / UX</h3><p>Bespoke interfaces combining fluid responsiveness, crisp visual hierarchy and intuitive user journeys across mobile and desktop.</p></article>
+          <article class="glass cap reveal"><div class="ico"><i data-icon="cloud"></i></div><h3>Full-Stack Cloud APIs</h3><p>Scalable Node.js and Express backends connected to cloud databases, ensuring reliable data and persistent user state.</p></article>
+          <article class="glass cap reveal"><div class="ico"><i data-icon="layers"></i></div><h3>Modular Expansion</h3><p>Built-in admin tooling makes it simple to publish new digital products and case studies into the MISKUN ecosystem.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="glass footer-card">
+        <div>
+          <a href="index.html" class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V6l7 8 7-8v13"/></svg></span><span class="brand-name">MISKUN</span></a>
+          <p style="margin-top:16px;max-width:380px">Central digital headquarters and engineering showcase for MISKUN platforms, interactive web applications and cloud software systems.</p>
+        </div>
+        <div>
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="#home">Overview</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#capabilities">Capabilities</a></li>\n            <li><a href="#contact">Contact</a></li>
+            <li><a href="admin.html">Admin dashboard</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Featured system</h4>
+          <p style="color:#fff;font-weight:600">MISKUN ELECTRONICS</p>
+          <p>Consumer electronics online storefront</p>
+          <p style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px">
+            <a class="btn btn-sm" href="project.html?id=miskun-electronics">Case study</a>
+            <a class="btn btn-sm btn-primary" href="https://miskun-electronics-frontend.onrender.com/" target="_blank" rel="noopener noreferrer">Live site <i data-icon="external"></i></a>
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 MISKUN — Main Website. All rights reserved.</span><span>Status: all systems operational</span></div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+  (function(){
+    var form=document.getElementById('contact-form');
+    if(!form)return;
+    form.addEventListener('submit',async function(e){
+      e.preventDefault();
+      var status=document.getElementById('contact-status'),button=document.getElementById('contact-submit');
+      var data=new FormData(form);
+      if(String(data.get('website')||'').trim())return;
+      button.disabled=true;button.textContent='Sending…';status.textContent='';
+      try{
+        var response=await fetch('/api/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:data.get('name'),email:data.get('email'),message:data.get('message')})});
+        var result=await response.json();
+        if(!response.ok)throw new Error(result.error||'Could not send your message.');
+        form.reset();status.textContent='Your message has been sent. Thank you!';status.style.color='#63e6a5';
+      }catch(err){status.textContent=err.message;status.style.color='#ff8b8b';}
+      finally{button.disabled=false;button.textContent='Send message';}
+    });
+  })();
+  </script>
+</body>
+</html>

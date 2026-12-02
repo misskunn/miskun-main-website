@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "id": "miskun-electronics",
+      "name": "MISKUN ELECTRONICS",
+      "category": "E-COMMERCE PLATFORM",
+      "status": "LIVE PRODUCTION",
+      "theme": "cyan",
+      "isCore": true,
+      "published": true,
+      "liveUrl": "https://miskun-electronics-frontend.onrender.com/",
+      "summary": "Consumer electronics storefront with product discovery, category filtering, and an interactive shopping cart.",
+      "description": "MISKUN ELECTRONICS is a responsive online electronics storefront. It presents consumer electronics products with search and category filtering, product information, and an interactive shopping cart.",
+      "purpose": "Created as a portfolio project to demonstrate the design and development of a responsive electronics storefront.",
+      "features": [
+        "Product catalog with keyword search and category filtering",
+        "Interactive shopping cart with quantity updates and subtotal calculation",
+        "Responsive storefront layout for mobile and desktop screens"
+      ],
+      "technologies": [
+        "HTML5",
+        "CSS3",
+        "JavaScript"
+      ],
+      "devInfo": "Live frontend: Render Static Site. Additional backend or checkout capabilities are not claimed here."
+    }
+  ]
+}
