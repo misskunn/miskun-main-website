@@ -1,6 +1,6 @@
 /* =========================================================
    MISKUN — MAIN WEBSITE · shared logic
-   Data store (localStorage + optional data/projects.json),
+   Data store (localStorage + optional projects.json),
    helpers, icons and generated project artwork.
    ========================================================= */
 (function () {
@@ -112,7 +112,7 @@
     var adminPage = /admin\.html$/.test(location.pathname);
     if (adminPage) return api('/admin/projects').then(function(j){ projects=(j.projects||[]).map(normalize); return projects; });
     return api('/projects').then(function(j){ projects=(j.projects||[]).map(normalize); return projects; }).catch(function(){
-      return fetch('data/projects.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){projects=(j.projects||j).map(normalize);return projects;}).catch(function(){projects=clone(DEFAULT_PROJECTS).map(normalize);return projects;});
+      return fetch('projects.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){projects=(j.projects||j).map(normalize);return projects;}).catch(function(){projects=clone(DEFAULT_PROJECTS).map(normalize);return projects;});
     });
   }
   function add(data) { var p=normalize(Object.assign({},data,{isCore:false})); return api('/admin/projects',{method:'POST',body:JSON.stringify(p)}).then(function(j){projects.push(normalize(j.project));log('created',p.name);return p;}); }

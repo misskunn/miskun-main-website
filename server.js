@@ -9,7 +9,7 @@ const app = express();
 app.use(cors()); app.use(express.json({limit:'2mb'}));
 const PORT = process.env.PORT || 3000;
 let projects, admins, messages;
-const DEFAULT = require('./data/projects.json').projects;
+const DEFAULT = require('./projects.json').projects;
 async function start(){
  if(!process.env.MONGODB_URI || !process.env.JWT_SECRET || !process.env.ADMIN_USERNAME || !process.env.ADMIN_PASSWORD_HASH) throw new Error('Missing required environment variables. See .env.example');
  const client = new MongoClient(process.env.MONGODB_URI); await client.connect();

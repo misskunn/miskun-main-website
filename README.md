@@ -6,7 +6,8 @@ The existing Gemini/Claude frontend design and intro video are preserved. This v
 - Public project cards and project details load published projects from MongoDB through `/api/projects`.
 - Admin login uses a server-verified bcrypt password and a signed JWT session.
 - Admin project create, edit, delete and publish changes are saved to MongoDB immediately and become visible to all visitors.
-- Public visitors open the portfolio directly; there is no customer login. The contact form stores messages in MongoDB. Only authenticated Admin Dashboard endpoints can list or delete them; no public message-list endpoint exists.\n- MISKUN ELECTRONICS remains the protected initial project. Its existing live website, backend and database are not modified.
+- Public visitors open the portfolio directly; there is no customer login. The contact form stores messages in MongoDB. Only authenticated Admin Dashboard endpoints can list or delete them; no public message-list endpoint exists.
+- MISKUN ELECTRONICS remains the protected initial project. Its existing live website, backend and database are not modified.
 - Unverified claims about checkout and cloud cart persistence were removed from its project description.
 
 ## Deploy on Render
@@ -34,4 +35,4 @@ After deploy, visitors open the website root (`/`) directly and can send a messa
 3. `npm start`
 4. Open `http://localhost:3000`.
 
-The database is initialized with the existing `data/projects.json` seed only when the collection is empty. Subsequent admin changes are stored in MongoDB and are shared across browsers.
+The database is initialized with the existing `projects.json` seed only when the collection is empty. Subsequent admin changes are stored in MongoDB and are shared across browsers.

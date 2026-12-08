@@ -76,7 +76,7 @@
     ['play', 'pause', 'volumechange', 'loadeddata'].forEach(function (e) { v.addEventListener(e, sync); });
     v.addEventListener('error', function () {
       var frame = v.parentNode;
-      frame.insertAdjacentHTML('beforeend', '<div style="position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#a9b8d2;background:rgba(5,11,22,.8);z-index:5">The intro video could not be loaded. Please check that assets/miskun-intro.mp4 was uploaded.</div>');
+      frame.insertAdjacentHTML('beforeend', '<div style="position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#a9b8d2;background:rgba(5,11,22,.8);z-index:5">The intro video could not be loaded. Please check that miskun-intro.mp4 was uploaded.</div>');
     });
 
     // Save battery & data: pause when the video leaves the screen.
