@@ -1,185 +1,36 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>MISKUN — Digital Studio &amp; Engineering Hub</title>
-  <meta name="description" content="MISKUN is a digital studio building full-stack web platforms, refined interfaces and scalable cloud systems.">
-  <meta name="theme-color" content="#3B2418">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="theme.css">
-</head>
-<body>
-  <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
-
-  <header class="site-header">
-    <div class="container">
-      <nav class="nav glass" id="nav" aria-label="Main navigation">
-        <a href="index.html" class="brand" aria-label="MISKUN home">
-          <span class="brand-mark"><svg viewBox="0 0 48 40" role="img" aria-label="MISKUN M logo"><path d="M2 36 17 4h9L11 36Z" fill="#8B4B26"/><path d="M16 36 31 4h9L25 36Z" fill="#77BDEB"/><path d="M28 36 39 12l7 24Z" fill="#9AD5F5"/></svg></span>
-          <span class="brand-name">MISKUN</span>
-        </a>
-        <div class="nav-links" id="nav-links">
-          <a href="#home" data-spy="home" class="active"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>Overview</span></a>
-          <a href="#projects" data-spy="projects"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Projects</span></a>
-          <a href="#capabilities" data-spy="capabilities"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><span>Capabilities</span></a>
-          <a href="#contact" data-spy="contact"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><span>Contact</span></a>
-        </div>
-        <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><i data-icon="menu"></i></button>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <!-- ================= HERO + INTRO VIDEO ================= -->
-    <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <span class="tag"><span class="live"></span>Independent Web Developer · Creative Technologist</span>
-          <h1>Ideas into <span class="grad">digital experiences.</span></h1>
-          <p class="sub">Welcome to <strong>MISKUN</strong> — a creative technology studio building thoughtful websites, digital products and modern experiences.</p>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="#projects">Explore my work <i data-icon="down"></i></a>
-            <a class="btn" id="hero-featured" href="project.html?id=miskun-electronics">View Featured Project <i data-icon="arrow"></i></a>
-          </div>
-          <div class="hero-chips">
-            <span class="chip">Full-stack development</span>
-            <span class="chip">Cloud deployment</span>
-            <span class="chip">Mobile-first design</span>
-          </div>
-        </div>
-
-        <div class="hero-media">
-          <div class="video-stage glass" id="intro">
-            <div class="portrait-art">
-              <img src="hero-woman.png" alt="Muslim woman web developer working at her laptop" fetchpriority="high">
-              <span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span>
-              <span class="art-caption">CREATIVE TECHNOLOGY · MISKUN</span>
-            </div>
-            <div class="float-chip glass a"><span class="glow"><i data-icon="cloud"></i></span><div><b>Cloud-ready</b><small>Frontend + REST API</small></div></div>
-            <div class="float-chip glass b"><span class="glow"><i data-icon="spark"></i></span><div><b>Built with care</b><small>Fast &amp; responsive</small></div></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="container">
-        <div class="stats" id="stats">
-          <div class="glass stat reveal"><span class="ico"><i data-icon="folder"></i></span><div><small>Live projects</small><strong id="stat-count">01</strong><span>In the MISKUN portfolio</span></div></div>
-          <div class="glass stat reveal"><span class="ico"><i data-icon="layers"></i></span><div><small>Engineering</small><strong>Full-Stack</strong><span>Frontend • REST API • Cloud DB</span></div></div>
-          <div class="glass stat reveal"><span class="ico"><i data-icon="globe"></i></span><div><small>Experience</small><strong>Mobile-First</strong><span>Android phones &amp; desktops</span></div></div>
-          <div class="glass stat reveal"><span class="ico"><i data-icon="shield"></i></span><div><small>Hosting</small><strong>Cloud Deployed</strong><span>Render production hosting</span></div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= PROJECTS ================= -->
-    <section class="section" id="projects">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">Selected work</span>
-            <h2>Ideas made real.</h2>
-            <p class="lead">A growing collection of digital experiences, built with curiosity and care.</p>
-          </div>
-          <label class="search" id="search-wrap">
-            <span class="sr-only">Search projects</span>
-            <i data-icon="search"></i>
-            <input class="input" id="project-search" type="search" placeholder="Search projects…" autocomplete="off">
-          </label>
-        </div>
-        <div class="projects-grid" id="projects-grid" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <!-- ================= CAPABILITIES ================= -->
-    <section class="section" id="capabilities">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">What I do</span>
-            <h2>Design-minded. Technology-driven.</h2>
-            <p class="lead">From the first sketch to the final deployment, I focus on useful details and experiences that feel effortless.</p>
-          </div>
-        </div>
-        <div class="cap-grid">
-          <article class="glass cap reveal"><div class="ico"><i data-icon="spark"></i></div><h3>Interactive UI / UX</h3><p>Bespoke interfaces combining fluid responsiveness, crisp visual hierarchy and intuitive user journeys across mobile and desktop.</p></article>
-          <article class="glass cap reveal"><div class="ico"><i data-icon="cloud"></i></div><h3>Full-Stack Cloud APIs</h3><p>Scalable Node.js and Express backends connected to cloud databases, ensuring reliable data and persistent user state.</p></article>
-          <article class="glass cap reveal"><div class="ico"><i data-icon="layers"></i></div><h3>Modular Expansion</h3><p>Built-in admin tooling makes it simple to publish new digital products and case studies into the MISKUN ecosystem.</p></article>
-        </div>
-      </div>
-    </section>
-    <!-- ================= CONTACT ================= -->
-    <section class="section" id="contact">
-      <div class="container">
-        <div class="section-head"><div><span class="eyebrow">Contact</span><h2>Let’s build something meaningful.</h2>
-          <p class="lead">Have an idea, a project or a question? Send me a message.</p></div></div>
-        <form class="glass contact-card" id="contact-form" novalidate>
-          <label>Name<input class="input" name="name" autocomplete="name" maxlength="100" required></label>
-          <label>Email<input class="input" name="email" type="email" autocomplete="email" maxlength="160" required></label>
-          <label class="full">Message<textarea class="input" name="message" rows="5" maxlength="5000" required></textarea></label>
-          <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-          <div class="full"><button class="btn btn-primary" id="contact-submit" type="submit">Send message</button><p id="contact-status" role="status"></p></div>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="glass footer-card">
-        <div>
-          <a href="index.html" class="brand"><span class="brand-mark"><svg viewBox="0 0 48 40" role="img" aria-label="MISKUN M logo"><path d="M2 36 17 4h9L11 36Z" fill="#8B4B26"/><path d="M16 36 31 4h9L25 36Z" fill="#77BDEB"/><path d="M28 36 39 12l7 24Z" fill="#9AD5F5"/></svg></span><span class="brand-name">MISKUN</span></a>
-          <p style="margin-top:16px;max-width:380px">Central digital headquarters and engineering showcase for MISKUN platforms, interactive web applications and cloud software systems.</p>
-        </div>
-        <div>
-          <h4>Navigate</h4>
-          <ul>
-            <li><a href="#home">Overview</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#capabilities">Capabilities</a></li>
-            <li><a href="#contact">Contact</a></li>
-            <li><a href="admin.html">Admin dashboard</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Featured system</h4>
-          <p style="color:#fff;font-weight:600">MISKUN ELECTRONICS</p>
-          <p>Consumer electronics online storefront</p>
-          <p style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px">
-            <a class="btn btn-sm" href="project.html?id=miskun-electronics">Case study</a>
-            <a class="btn btn-sm btn-primary" href="https://miskun-electronics-frontend.onrender.com/" target="_blank" rel="noopener noreferrer">Live site <i data-icon="external"></i></a>
-          </p>
-        </div>
-      </div>
-      <div class="footer-bottom"><span>© 2026 MISKUN — Main Website. All rights reserved.</span><span>Status: all systems operational</span></div>
-    </div>
-  </footer>
-
-  <script src="common.js"></script>
-  <script src="main.js"></script>
-  <script>
-  (function(){
-    var form=document.getElementById('contact-form');
-    if(!form)return;
-    form.addEventListener('submit',async function(e){
-      e.preventDefault();
-      var status=document.getElementById('contact-status'),button=document.getElementById('contact-submit');
-      var data=new FormData(form);
-      if(String(data.get('website')||'').trim())return;
-      button.disabled=true;button.textContent='Sending…';status.textContent='';
-      try{
-        var response=await fetch('/api/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:data.get('name'),email:data.get('email'),message:data.get('message')})});
-        var result=await response.json();
-        if(!response.ok)throw new Error(result.error||'Could not send your message.');
-        form.reset();status.textContent='Your message has been sent. Thank you!';status.style.color='#b8e0a8';
-      }catch(err){status.textContent=err.message;status.style.color='#ffb4a8';}
-      finally{button.disabled=false;button.textContent='Send message';}
-    });
-  })();
-  </script>
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MISKUN — MAIN WEBSITE</title><meta name="description" content="MISKUN — Main Website. Web development, creative technology and digital projects."><meta name="theme-color" content="#f6e9dc">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="theme.css">
+</head><body>
+<div class="ambient ambient-one" aria-hidden="true"></div><div class="ambient ambient-two" aria-hidden="true"></div>
+<header class="site-header"><nav class="nav container" id="nav" aria-label="Main navigation">
+<a class="brand" href="index.html" aria-label="MISKUN home"><span class="brand-mark"><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M3 65 31 5h18L22 65Z" fill="#8b4d2d"/><path d="M34 65 62 5h18L53 65Z" fill="#55aee8"/><path d="M64 65 82 27l17 38Z" fill="#8bd0f5"/></svg></span><span>MISKUN</span></a>
+<div class="nav-links" id="nav-links"><a href="#home" data-spy="home" class="active">⌂ <span>Home</span></a><a href="#projects" data-spy="projects">▦ <span>Projects</span></a><a href="#about" data-spy="about">♙ <span>About</span></a><a href="#contact" data-spy="contact">✉ <span>Contact</span></a></div>
+<a class="admin-link" href="login.html">♙ <span>Admin Login</span> <b>→</b></a><button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+</nav></header>
+<main>
+<section class="hero" id="home"><div class="container hero-inner">
+<div class="hero-copy"><div class="eyebrow"><i></i> WEB DEVELOPER · CREATIVE TECHNOLOGIST</div>
+<h1>MISKUN<br><span class="title-sub">— MAIN <em>WEBSITE</em></span></h1>
+<p class="hero-lead">Turning ideas into powerful digital solutions.<br>Explore my projects, skills and journey in technology.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="#projects">✦ &nbsp; Explore Projects <b>→</b></a><a class="watch-link" href="#about"><span class="play">▶</span> Discover MISKUN</a></div>
+<div class="hero-note"><span>✦</span> Creative thinking. Thoughtful technology. Meaningful results.</div></div>
+<div class="hero-visual"><div class="visual-halo"></div><div class="visual-ribbon ribbon-a"></div><div class="visual-ribbon ribbon-b"></div><img class="hero-woman" src="hero-woman.png" alt="Muslim woman web developer wearing a brown hijab, working at a laptop" fetchpriority="high"><div class="orbit-dot dot-one"></div><div class="orbit-dot dot-two"></div><div class="side-quote">Innovating<br>for a better<br><i>tomorrow.</i><span></span></div></div>
+</div></section>
+<section class="projects-showcase" id="projects"><div class="container showcase-grid">
+<div class="project-intro"><div class="section-kicker">SELECTED WORK <span></span></div><h2>MY<br>PROJECTS</h2><p>A growing collection of digital experiences, built with curiosity and care.</p><a class="btn btn-primary" href="#projects-grid">View Projects <b>→</b></a></div>
+<div class="project-stage"><div class="stage-glow"></div><div class="device device-laptop"><div class="device-screen"><div class="screen-top">MISKUN ELECTRONICS</div><div class="screen-art"></div><div class="screen-lines"></div></div><div class="device-base"></div></div><div class="device device-phone"><div class="phone-screen"><span></span><b>M</b><i></i></div></div><div class="device device-watch"><div class="watch-face">10:08</div></div><div class="device device-headphones"><div class="ear ear-left"></div><div class="ear ear-right"></div><div class="headband"></div></div><div class="stage-caption">MISKUN DIGITAL WORKS</div></div>
+<div class="feature-list"><article><span>◇</span><div><b>Modern Design</b><small>Clean &amp; elegant UI/UX</small></div></article><article><span>ϟ</span><div><b>Powerful Features</b><small>Fast &amp; reliable systems</small></div></article><article><span>◎</span><div><b>Future Ready</b><small>Built for what’s next</small></div></article></div>
+</div><div class="container"><label class="project-search"><span>Find a project</span><input id="project-search" type="search" placeholder="Search projects…" autocomplete="off"></label><div class="projects-grid" id="projects-grid" aria-live="polite"></div></div></section>
+<section class="about-section" id="about"><div class="container about-inner"><div><div class="section-kicker">A LITTLE ABOUT MISKUN <span></span></div><h2>Let’s create<br><em>something meaningful.</em></h2></div><p>MISKUN is a growing digital portfolio focused on web development, creative technology and useful online experiences. Each project is built to learn, solve problems and bring ideas to life.</p></div><div class="container values"><div><b>01</b><span>Creative Development</span></div><div><b>02</b><span>Responsive Experiences</span></div><div><b>03</b><span>Full-Stack Thinking</span></div></div></section>
+<section class="contact-section" id="contact"><div class="container contact-inner"><div><div class="section-kicker">GET IN TOUCH <span></span></div><h2>Let’s build something<br><em>amazing together.</em></h2><p>Have an idea, a project or a question? Send a message.</p></div><form class="contact-card" id="contact-form" novalidate><label>Name<input name="name" autocomplete="name" maxlength="100" required></label><label>Email<input name="email" type="email" autocomplete="email" maxlength="160" required></label><label>Message<textarea name="message" rows="4" maxlength="5000" required></textarea></label><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp"><button class="btn btn-primary" id="contact-submit" type="submit">Send Message <b>→</b></button><p id="contact-status" role="status"></p></form></div></section>
+</main>
+<footer class="site-footer"><div class="container footer-inner"><a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M3 65 31 5h18L22 65Z" fill="#8b4d2d"/><path d="M34 65 62 5h18L53 65Z" fill="#55aee8"/><path d="M64 65 82 27l17 38Z" fill="#8bd0f5"/></svg></span><span>MISKUN</span></a><p>Dream. Create. Innovate.</p><a href="login.html">Admin Login</a><small>© 2026 MISKUN — MAIN WEBSITE</small></div></footer>
+<script src="common.js"></script><script src="main.js"></script>
+<script>
+(function(){var form=document.getElementById('contact-form');if(!form)return;form.addEventListener('submit',async function(e){e.preventDefault();var status=document.getElementById('contact-status'),button=document.getElementById('contact-submit'),data=new FormData(form);if(String(data.get('website')||'').trim())return;if(!form.reportValidity())return;button.disabled=true;button.textContent='Sending…';status.textContent='';try{var res=await fetch('/api/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:data.get('name'),email:data.get('email'),message:data.get('message')})});var result=await res.json();if(!res.ok)throw new Error(result.error||'Could not send your message.');form.reset();status.textContent='Your message has been sent.';}catch(err){status.textContent=err.message;}finally{button.disabled=false;button.innerHTML='Send Message <b>→</b>';}});})();
+</script></body></html>
