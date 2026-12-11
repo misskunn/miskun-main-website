@@ -1,0 +1,16 @@
+MISKUN — MAIN WEBSITE FRONTEND DESIGN UPDATE
+
+Upload/replace ONLY these three files in the existing main website repository:
+- index.html
+- theme.css
+- hero-woman.png
+
+Do NOT replace or edit:
+- server.js
+- package.json
+- MongoDB settings or database
+- admin authentication or API routes
+- the separate MISKUN ELECTRONICS project/repository
+
+The existing common.js, main.js, style.css, admin.css, admin.html, login.html and project.html remain unchanged.
+After uploading the three files to the main website GitHub repository, allow Render to deploy. Then test the homepage, Projects, Contact form, Admin Login and Dashboard.
