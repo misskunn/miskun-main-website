@@ -37,7 +37,7 @@
   ];
 
   var THEMES = {
-    cyan:    { label: 'Ocean Cyan',   a: '#35e0ff', b: '#3aa0ff', c: '#9b7bff' },
+    cyan:    { label: 'Ocean Cyan',   a: '#8EC5FF', b: '#b9dcff', c: '#e6c9a8' },
     gold:    { label: 'Amber Gold',   a: '#ffc94d', b: '#ff9a3a', c: '#ff6b6b' },
     emerald: { label: 'Emerald',      a: '#3be3a0', b: '#2fd4c0', c: '#3aa0ff' },
     violet:  { label: 'Nebula Violet', a: '#b79bff', b: '#8a7bff', c: '#35e0ff' }
@@ -190,7 +190,7 @@
     return '' +
       '<svg class="art" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + esc(project.name) + ' cover">' +
       '<defs>' +
-        '<linearGradient id="' + id + 'g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f1d36"/><stop offset="1" stop-color="#16294a"/></linearGradient>' +
+        '<linearGradient id="' + id + 'g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B2418"/><stop offset="1" stop-color="#4d3122"/></linearGradient>' +
         '<linearGradient id="' + id + 'l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + t.a + '"/><stop offset="1" stop-color="' + t.b + '"/></linearGradient>' +
         '<radialGradient id="' + id + 'r" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="' + t.a + '" stop-opacity=".55"/><stop offset="1" stop-color="' + t.a + '" stop-opacity="0"/></radialGradient>' +
       '</defs>' +

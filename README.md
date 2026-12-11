@@ -1,38 +1,22 @@
 # MISKUN — MAIN WEBSITE
 
-The existing Gemini/Claude frontend design and intro video are preserved. This version adds a separate Node.js + MongoDB backend for shared project data and a password-protected admin login. Public visitors do not need an account or login.
+MISKUN portfolio website with a Node.js and MongoDB backend. The homepage hero uses a laptop scene built with HTML and CSS; it does not use an embedded video.
 
-## What changed
-- Public project cards and project details load published projects from MongoDB through `/api/projects`.
-- Admin login uses a server-verified bcrypt password and a signed JWT session.
-- Admin project create, edit, delete and publish changes are saved to MongoDB immediately and become visible to all visitors.
-- Public visitors open the portfolio directly; there is no customer login. The contact form stores messages in MongoDB. Only authenticated Admin Dashboard endpoints can list or delete them; no public message-list endpoint exists.
-- MISKUN ELECTRONICS remains the protected initial project. Its existing live website, backend and database are not modified.
-- Unverified claims about checkout and cloud cart persistence were removed from its project description.
+## Features
+
+- Public portfolio and published project cards.
+- Project data loaded from the backend API.
+- Admin login with a bcrypt password hash and signed JWT.
+- Admin project creation, editing, publishing and deletion.
+- Contact form messages stored in MongoDB and accessible only to authenticated admins.
+- Responsive layout for mobile and desktop.
+
+## Important project boundary
+
+MISKUN ELECTRONICS is a separate existing project. Its live website, backend and database are not modified by this repository.
 
 ## Deploy on Render
-Create a **Web Service** (not Static Site) from this folder/repository.
-- Build command: `npm install`
-- Start command: `npm start`
-- Add environment variables from `.env.example`:
-  - `MONGODB_URI`: connection string for a NEW MongoDB database/cluster dedicated to MISKUN MAIN WEBSITE.
-  - `DB_NAME`: `miskun_main_website`
-  - `JWT_SECRET`: long random secret (at least 32 random characters).
-  - `ADMIN_USERNAME`: choose your own username.
-  - `ADMIN_PASSWORD_HASH`: bcrypt hash of your chosen password.
 
-Generate the password hash locally after `npm install`:
-`node -e "require('bcryptjs').hash('YOUR_STRONG_PASSWORD',12).then(console.log)"`
-Paste the output into Render as `ADMIN_PASSWORD_HASH`. Do not put the plain password in source code or commit `.env`.
+Use a Node.js Web Service. Install dependencies with `npm install` and start with `npm start` (or the start command configured in `package.json`). Set the required environment variables in Render: `MONGODB_URI`, `DB_NAME`, `JWT_SECRET`, `ADMIN_USERNAME`, and `ADMIN_PASSWORD_HASH`. Never commit `.env` files or database credentials to GitHub.
 
-MongoDB Atlas: create a dedicated database user and allow the Render service to connect. Do not reuse the MISKUN ELECTRONICS database credentials or database.
-
-After deploy, visitors open the website root (`/`) directly and can send a message through Contact. The owner signs in at `/login.html`; the protected Admin Dashboard is at `/admin.html`.
-
-## Local run
-1. `npm install`
-2. Copy `.env.example` to `.env` and fill in valid values.
-3. `npm start`
-4. Open `http://localhost:3000`.
-
-The database is initialized with the existing `projects.json` seed only when the collection is empty. Subsequent admin changes are stored in MongoDB and are shared across browsers.
+Keep the existing `admin.js`, `project.js`, `projects.json`, `package.json`, `favicon.svg`, and any other required repository assets when uploading updated files.

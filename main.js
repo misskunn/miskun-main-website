@@ -16,16 +16,17 @@
     var chips = p.technologies.slice(0, 4).map(function (t) { return '<span class="chip">' + MK.esc(t) + '</span>'; }).join('');
     if (p.technologies.length > 4) chips += '<span class="chip">+' + (p.technologies.length - 4) + '</span>';
     var live = MK.safeUrl(p.liveUrl);
+    function shot(q){var f=PREVIEWS[q.id];return f?'<img class="shot" src="'+f+'" alt="'+MK.esc(q.name)+' website preview" loading="lazy" decoding="async" onerror="this.remove()">':'';}
     return '' +
       '<article class="glass project-card reveal in">' +
-        '<div class="card-art">' + MK.artwork(p) + statusPill(p.status) + '</div>' +
+        '<a class="card-art" href="' + MK.esc(live !== '#' ? live : 'project.html?id=' + encodeURIComponent(p.id)) + '"' + (live !== '#' ? ' target="_blank" rel="noopener noreferrer"' : '') + ' aria-label="Open ' + MK.esc(p.name) + '">' + MK.artwork(p) + shot(p) + statusPill(p.status) + '</a>' +
         '<div class="card-body">' +
           '<span class="card-cat">' + MK.esc(p.category) + '</span>' +
-          '<h3><a href="project.html?id=' + encodeURIComponent(p.id) + '">' + MK.esc(p.name) + '</a></h3>' +
+          '<h3><a href="' + MK.esc(live !== '#' ? live : 'project.html?id=' + encodeURIComponent(p.id)) + '"' + (live !== '#' ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + MK.esc(p.name) + '</a></h3>' +
           '<p>' + MK.esc(p.summary) + '</p>' +
           '<div class="chips">' + chips + '</div>' +
           '<div class="card-actions">' +
-            '<span class="view">View details ' + MK.icon('arrow') + '</span>' +
+            (live !== '#' ? '<a class="view" href="' + MK.esc(live) + '" target="_blank" rel="noopener noreferrer">Open project ' + MK.icon('arrow') + '</a>' : '<a class="view" href="project.html?id=' + encodeURIComponent(p.id) + '">View details ' + MK.icon('arrow') + '</a>') +
             (live !== '#' ? '<a class="btn btn-sm btn-primary" href="' + MK.esc(live) + '" target="_blank" rel="noopener noreferrer">Live site ' + MK.icon('external') + '</a>' : '') +
           '</div>' +
         '</div>' +
@@ -50,47 +51,14 @@
     var el = $('#stat-count');
     if (el) el.textContent = String(list.length).padStart(2, '0');
     var feat = $('#hero-featured');
-    if (feat && list.length) feat.setAttribute('href', 'project.html?id=' + encodeURIComponent(list[0].id));
+    if (feat && list.length) {
+      var featuredUrl = MK.safeUrl(list[0].liveUrl);
+      feat.setAttribute('href', featuredUrl !== '#' ? featuredUrl : 'project.html?id=' + encodeURIComponent(list[0].id));
+      if (featuredUrl !== '#') { feat.setAttribute('target', '_blank'); feat.setAttribute('rel', 'noopener noreferrer'); }
+    }
   }
 
-  /* ---------- Intro video ---------- */
-  function initVideo() {
-    var v = $('#intro-video'), big = $('#video-bigplay'), tgl = $('#video-toggle'), mute = $('#video-mute');
-    if (!v) return;
-    var userPaused = false;
-
-    function sync() {
-      tgl.innerHTML = MK.icon(v.paused ? 'play' : 'pause');
-      tgl.setAttribute('aria-label', v.paused ? 'Play video' : 'Pause video');
-      mute.innerHTML = MK.icon(v.muted ? 'mute' : 'volume');
-      mute.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off');
-      big.classList.toggle('off', !v.paused);
-    }
-    function play() { var p = v.play(); if (p && p.catch) p.catch(function () { sync(); }); }
-    function toggle() { if (v.paused) { userPaused = false; play(); } else { userPaused = true; v.pause(); } }
-
-    tgl.addEventListener('click', toggle);
-    big.addEventListener('click', toggle);
-    v.addEventListener('click', toggle);
-    mute.addEventListener('click', function () { v.muted = !v.muted; if (!v.muted && v.paused) { userPaused = false; play(); } sync(); });
-    ['play', 'pause', 'volumechange', 'loadeddata'].forEach(function (e) { v.addEventListener(e, sync); });
-    v.addEventListener('error', function () {
-      var frame = v.parentNode;
-      frame.insertAdjacentHTML('beforeend', '<div style="position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#a9b8d2;background:rgba(5,11,22,.8);z-index:5">The intro video could not be loaded. Please check that miskun-intro.mp4 was uploaded.</div>');
-    });
-
-    // Save battery & data: pause when the video leaves the screen.
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { if (!userPaused && v.paused) play(); }
-          else if (!v.paused) v.pause();
-        });
-      }, { threshold: 0.25 }).observe(v);
-    }
-    sync();
-    play();
-  }
+  var PREVIEWS = { 'miskun-electronics': 'miskun-electronics-preview.jpg' };
 
   /* ---------- Nav ---------- */
   function initNav() {
@@ -129,7 +97,6 @@
 
   /* ---------- Start ---------- */
   initNav();
-  initVideo();
   initReveal();
   search.addEventListener('input', render);
   MK.init().then(function () {

@@ -1,0 +1,18 @@
+MISKUN — MAIN WEBSITE: SAFE UPDATE PACKAGE
+
+This package contains the 10 reviewed website files plus an updated README.
+
+Changes included:
+1. server.js: removed the destructive deletion of all admin accounts other than the configured admin.
+2. main.js: project live actions and the featured-project button open the live website directly when a live URL exists.
+3. main.js: removed the unused intro-video player code.
+4. index.html, style.css and theme.css: the hero visual is a code-built laptop scene, not an embedded video player. The old video-player styles and references were removed.
+5. README.md: updated to describe the code-built hero and no longer claims an intro video is preserved.
+
+IMPORTANT:
+- Upload these files into the EXISTING misskunn/miskun-main-website repository. Replace files with matching names; do not delete the repository.
+- This package does not contain admin.js, project.js, projects.json, package.json, favicon.svg, or image assets. Keep those existing files in GitHub.
+- Delete the old `miskun-intro.mp4` file separately from GitHub if it is still present.
+- Keep `intro-poster.jpg` unless you confirm it is unused; it is an image, not the MP4 video.
+- Do not upload .env or database credentials to GitHub.
+- No Render deployment or live MongoDB/admin-login test was performed.

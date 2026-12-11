@@ -15,10 +15,15 @@ async function start(){
  const client = new MongoClient(process.env.MONGODB_URI); await client.connect();
  const db=client.db(process.env.DB_NAME || 'miskun_main_website'); projects=db.collection('projects'); admins=db.collection('admins'); messages=db.collection('messages');
  if(await projects.countDocuments()===0) await projects.insertMany(DEFAULT.map(p=>({...p, _id:p.id})));
- if(await admins.countDocuments()===0) await admins.insertOne({username:process.env.ADMIN_USERNAME,passwordHash:process.env.ADMIN_PASSWORD_HASH});
+ const adminUser=String(process.env.ADMIN_USERNAME).trim();
+ const adminHash=String(process.env.ADMIN_PASSWORD_HASH).trim().replace(/^["']|["']$/g,'');
+ if(!/^\$2[aby]\$\d{2}\$[./A-Za-z0-9]{53}$/.test(adminHash)) throw new Error('ADMIN_PASSWORD_HASH is not a valid bcrypt hash (60 characters starting with $2a$, $2b$ or $2y$). Regenerate it and paste it without quotes or spaces.');
+ // Keep the stored admin in sync with the Render environment variables on every start.
+ await admins.updateOne({username:adminUser},{$set:{passwordHash:adminHash}},{upsert:true});
+ console.log('Admin account synced from environment variables.');
 }
 function auth(req,res,next){const h=req.headers.authorization||'';try{req.admin=jwt.verify(h.replace(/^Bearer\s+/i,''),process.env.JWT_SECRET);next();}catch(e){res.status(401).json({error:'Please sign in again.'});}}
-app.post('/api/auth/login',async(req,res)=>{const {username,password}=req.body||{};const a=await admins.findOne({username});if(!a||!(await bcrypt.compare(String(password||''),a.passwordHash)))return res.status(401).json({error:'Incorrect username or password.'});res.json({token:jwt.sign({username:a.username},process.env.JWT_SECRET,{expiresIn:'12h'})});});
+app.post('/api/auth/login',async(req,res)=>{try{const b=req.body||{};const username=String(b.username||'').trim();const password=String(b.password||'');const a=username?await admins.findOne({username}):null;if(!a||!(await bcrypt.compare(password,a.passwordHash)))return res.status(401).json({error:'Incorrect username or password.'});res.json({token:jwt.sign({username:a.username},process.env.JWT_SECRET,{expiresIn:'12h'})});}catch(e){console.error('Login error:',e.message);res.status(500).json({error:'Server error. Please try again.'});}});
 app.get('/api/projects',async(req,res)=>{const list=await projects.find({published:{$ne:false}},{projection:{_id:0}}).toArray();res.json({projects:list});});
 app.get('/api/admin/projects',auth,async(req,res)=>{res.json({projects:await projects.find({},{projection:{_id:0}}).toArray()});});
 // Public visitors can submit a message; only authenticated admin can read or delete messages.
@@ -28,7 +33,7 @@ app.post('/api/messages',async(req,res)=>{
  const email=String(body.email||'').trim().slice(0,160);
  const message=String(body.message||'').trim().slice(0,5000);
  if(!name||!email||!message) return res.status(400).json({error:'Please complete all fields.'});
- if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return res.status(400).json({error:'Please enter a valid email address.'});
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({error:'Please enter a valid email address.'});
  const doc={name,email,message,createdAt:new Date(),read:false};
  await messages.insertOne(doc);
  res.status(201).json({success:true,message:'Your message has been sent.'});
