@@ -1,16 +1,27 @@
-MISKUN — MAIN WEBSITE FRONTEND DESIGN UPDATE
+MISKUN — MAIN WEBSITE FRONTEND UPDATE
 
-Upload/replace ONLY these three files in the existing main website repository:
+Upload/replace ONLY these four files in the existing GitHub repository root:
 - index.html
+- style.css
 - theme.css
+- main.js
+
+Also ADD this new image file:
 - hero-woman.png
 
-Do NOT replace or edit:
-- server.js
-- package.json
-- MongoDB settings or database
-- admin authentication or API routes
-- the separate MISKUN ELECTRONICS project/repository
+Do NOT replace or delete server.js, common.js, admin.html, admin.css, login.html, project.html, package.json, or any backend/database configuration.
 
-The existing common.js, main.js, style.css, admin.css, admin.html, login.html and project.html remain unchanged.
-After uploading the three files to the main website GitHub repository, allow Render to deploy. Then test the homepage, Projects, Contact form, Admin Login and Dashboard.
+The new homepage uses the existing public API contracts:
+- GET /api/projects
+- POST /api/messages
+
+The Projects section reads published project records from MongoDB through the existing API. The Analysis section calculates counts by the existing project status values (LIVE PRODUCTION, IN DEVELOPMENT, ARCHIVED); it does not invent completion percentages. Support and Workshops currently provide informational content only because the existing backend has no support-ticket or workshop API.
+
+After uploading, wait for Render deployment. Then test:
+1. Home and navigation on Android and desktop.
+2. Products list loads MISKUN ELECTRONICS from the existing project API.
+3. Analysis status counts match published projects.
+4. Contact form sends a message.
+5. Admin Login still opens login.html and the existing admin dashboard still works.
+
+No backend or MongoDB files are changed by this package.

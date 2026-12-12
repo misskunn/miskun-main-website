@@ -1,1 +1,4 @@
-/* MISKUN reference palette and responsive visual system are defined in style.css. */
+/* MISKUN — MAIN WEBSITE visual theme. Brown / caramel / baby blue on warm cream. */
+:root{color-scheme:light;--miskun-brown:#482713;--miskun-caramel:#c9874e;--miskun-blue:#8ed0f4;--miskun-cream:#f7eee2}
+::selection{background:#8ed0f4;color:#482713}
+.nav-link:focus-visible,.dash-item:focus-visible,.primary-btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #2697ca;outline-offset:3px}
