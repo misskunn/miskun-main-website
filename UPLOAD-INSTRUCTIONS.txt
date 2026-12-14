@@ -1,28 +1,27 @@
-MISKUN — MAIN WEBSITE REFERENCE FIX
+MISKUN — MAIN WEBSITE FRONTEND UPDATE
 
-This update addresses the three supplied visual references:
-1) Home hero uses the supplied wide hijab-wearing woman + laptop image.
-2) The MISKUN ELECTRONICS project card uses the supplied wide Products showcase banner.
-3) The Dashboard below Home now has a slim left vertical icon rail, a central dimensional orbit hub, and the seven requested links: _home, _products, _support, _workshops, _analysis, _contact, _admin.
-
-UPLOAD TO THE EXISTING GITHUB REPOSITORY ROOT:
-REPLACE these existing frontend files:
+Upload/replace ONLY these four files in the existing GitHub repository root:
 - index.html
 - style.css
+- theme.css
 - main.js
 
-ADD these image/logo assets:
-- hero-woman-reference.jpg
-- products-showcase.png
-- miskun-mark.svg (if this exact logo file is not already present, add it; if present, replace it with this supplied version)
+Also ADD this new image file:
+- hero-woman.png
 
-Do not delete the old hero-woman.png; it can remain unused.
-Do NOT replace or delete common.js, server.js, admin.html, admin.css, login.html, project.html, package.json, or backend/database configuration.
-Do NOT change the separate MISKUN ELECTRONICS website or its database.
+Do NOT replace or delete server.js, common.js, admin.html, admin.css, login.html, project.html, package.json, or any backend/database configuration.
 
-The public website continues using the existing API contracts:
+The new homepage uses the existing public API contracts:
 - GET /api/projects
 - POST /api/messages
-Projects and Analysis still use the existing database records. No backend routes or database schema were changed.
 
-After uploading, wait for Render to finish deploying, then refresh the public website and test Home, all dashboard links, Products, Analysis, Contact, and Admin Login on Android.
+The Projects section reads published project records from MongoDB through the existing API. The Analysis section calculates counts by the existing project status values (LIVE PRODUCTION, IN DEVELOPMENT, ARCHIVED); it does not invent completion percentages. Support and Workshops currently provide informational content only because the existing backend has no support-ticket or workshop API.
+
+After uploading, wait for Render deployment. Then test:
+1. Home and navigation on Android and desktop.
+2. Products list loads MISKUN ELECTRONICS from the existing project API.
+3. Analysis status counts match published projects.
+4. Contact form sends a message.
+5. Admin Login still opens login.html and the existing admin dashboard still works.
+
+No backend or MongoDB files are changed by this package.
