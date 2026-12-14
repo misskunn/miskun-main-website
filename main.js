@@ -7,6 +7,9 @@
  function safe(s){return MK.safeUrl(s)}
  var artIndex=0;
  function projectArtwork(p){
+  if(/miskun\s*electronics/i.test(String(p.name||""))){
+   return '<img class="products-reference-image" src="products-showcase.png" alt="MISKUN project showcase with laptop, smartphone, earbuds and headphones" loading="lazy">';
+  }
   var id='miskun-project-art-'+(++artIndex);
   return '<svg class="art" viewBox="0 0 900 520" role="img" aria-label="'+esc(p.name)+' project artwork" xmlns="http://www.w3.org/2000/svg">'+
    '<defs><linearGradient id="'+id+'bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5e9"/><stop offset=".55" stop-color="#dff2fb"/><stop offset="1" stop-color="#c9874e"/></linearGradient><linearGradient id="'+id+'metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".28" stop-color="#b9ddec"/><stop offset=".58" stop-color="#f9e8d7"/><stop offset="1" stop-color="#8ed0f4"/></linearGradient><linearGradient id="'+id+'brown" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9b6136"/><stop offset="1" stop-color="#482713"/></linearGradient><filter id="'+id+'shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="18"/></filter></defs>'+
