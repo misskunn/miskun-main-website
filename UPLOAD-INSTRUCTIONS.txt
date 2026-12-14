@@ -1,27 +1,22 @@
 MISKUN — MAIN WEBSITE FRONTEND UPDATE
 
-Upload/replace ONLY these four files in the existing GitHub repository root:
+Upload/replace ONLY these files in the existing GitHub repository root:
 - index.html
 - style.css
-- theme.css
 - main.js
 
-Also ADD this new image file:
-- hero-woman.png
+Also ADD this new logo asset:
+- miskun-mark.svg
 
-Do NOT replace or delete server.js, common.js, admin.html, admin.css, login.html, project.html, package.json, or any backend/database configuration.
+Keep the existing hero-woman.png file in place (it is used by index.html).
+Do NOT replace or delete common.js, server.js, admin.html, admin.css, login.html, project.html, package.json, or any backend/database configuration.
 
-The new homepage uses the existing public API contracts:
+The updated main.js creates the project showcase artwork using the approved Brown / Caramel / Baby Blue palette without changing shared project logic. The homepage continues to use the existing public API contracts:
 - GET /api/projects
 - POST /api/messages
 
-The Projects section reads published project records from MongoDB through the existing API. The Analysis section calculates counts by the existing project status values (LIVE PRODUCTION, IN DEVELOPMENT, ARCHIVED); it does not invent completion percentages. Support and Workshops currently provide informational content only because the existing backend has no support-ticket or workshop API.
+Projects are still loaded from the existing API/database. Analysis counts are calculated from published project records and existing status values. Support and Workshops remain informational sections; no new backend endpoints were added.
 
-After uploading, wait for Render deployment. Then test:
-1. Home and navigation on Android and desktop.
-2. Products list loads MISKUN ELECTRONICS from the existing project API.
-3. Analysis status counts match published projects.
-4. Contact form sends a message.
-5. Admin Login still opens login.html and the existing admin dashboard still works.
+After uploading, wait for Render deployment. Then test Home, all seven dashboard links, Products, Analysis, Contact, and Admin Login on Android and desktop.
 
-No backend or MongoDB files are changed by this package.
+IMPORTANT: This package changes frontend files only. It does not modify the backend, MongoDB, admin credentials, or the separate MISKUN ELECTRONICS website.
