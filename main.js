@@ -45,7 +45,7 @@
   var toggle=$('#menu-toggle'),nav=$('#main-nav');
   toggle.addEventListener('click',function(){var open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
   nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false')})});
-  var links=[].slice.call(document.querySelectorAll('.nav-link,.dash-item[href^="#"]'));
+  var links=[].slice.call(document.querySelectorAll('.nav-link,.rail-link[href^="#"],.orbit-node[href^="#"]'));
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-35% 0px -55% 0px'});['home','products','support','workshops','analysis','contact'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)})}
  }
  function initContact(){
