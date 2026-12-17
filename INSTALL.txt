@@ -1,0 +1,22 @@
+MISKUN — OWNER ADMIN ACCESS PATCH
+
+Files in this ZIP:
+- main.js: adds Admin to the dashboard rail; asks for the owner access code; redirects to login.html only after server verification.
+- server.js: adds POST /api/owner/unlock, checks ADMIN_ACCESS_CODE on the server, and limits failed attempts to 5 per IP per 15-minute window.
+
+IMPORTANT BACKUP
+Before replacing files, download a backup of the current GitHub repository or save copies of the current main.js and server.js.
+
+INSTALL
+1. Replace the repository's main.js with this ZIP's main.js.
+2. Replace the repository's server.js with this ZIP's server.js.
+3. In Render > miskun-main-website > Environment, add ADMIN_ACCESS_CODE with a long, unique secret value. Do not put this code in public files, GitHub, or chat. Save changes.
+4. Commit/push the two files to the existing main branch. Render should redeploy.
+5. Test the public site: click Admin, enter an incorrect code (login must not open), then enter the correct code (login.html should open).
+6. Sign in with the existing ADMIN_USERNAME and admin password. The owner access code is separate from the admin password.
+
+NOTES
+- Existing MongoDB data, project routes, contact form, login endpoint, JWT auth, and admin API contracts are retained.
+- This ZIP is a two-file patch, not a complete project ZIP. Keep all other repository files unchanged.
+- The access code only gates the public Admin link. The existing username/password login and JWT-protected admin API remain the actual admin authentication.
+- The rate limiter is in-memory and resets on server restart; for a multi-instance production deployment, use a shared rate limiter.

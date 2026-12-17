@@ -43,10 +43,28 @@
  }
  function initNavigation(){
   var toggle=$('#menu-toggle'),nav=$('#main-nav');
-  toggle.addEventListener('click',function(){var open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
-  nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false')})});
+  if(toggle&&nav){toggle.addEventListener('click',function(){var open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
+  nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false')})});}
   var links=[].slice.call(document.querySelectorAll('.nav-link,.rail-link[href^="#"],.orbit-node[href^="#"]'));
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-35% 0px -55% 0px'});['home','products','support','workshops','analysis','contact'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)})}
+ }
+ // The public Admin item is intentionally inert until the server verifies the owner's access code.
+ function initAdminAccess(){
+  var rail=$('.dashboard-rail'); if(!rail || rail.querySelector('[data-owner-admin]')) return;
+  var link=document.createElement('a'); link.className='rail-link'; link.href='#admin'; link.textContent='Admin';
+  link.setAttribute('data-owner-admin',''); link.setAttribute('aria-label','Owner admin access');
+  rail.appendChild(link);
+  link.addEventListener('click',async function(e){
+   e.preventDefault();
+   var code=window.prompt('Enter owner access code');
+   if(code===null || !code.trim()) return;
+   try{
+    var response=await fetch('/api/owner/unlock',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:code.trim()})});
+    var result=await response.json().catch(function(){return {};});
+    if(!response.ok) throw new Error(result.error||'Access denied.');
+    window.location.href='login.html';
+   }catch(err){window.alert(err.message||'Access denied.');}
+  });
  }
  function initContact(){
   var form=$('#contact-form');if(!form)return;
@@ -59,6 +77,6 @@
    finally{button.disabled=false;button.innerHTML='Send message <span>→</span>';}
   });
  }
- initNavigation();initContact();
- MK.init().then(function(){projects=MK.published();renderProjects();renderAnalysis();}).catch(function(){grid.innerHTML='<div class="empty-state">Projects could not be loaded. Please refresh the page.</div>';renderAnalysis();});
+ initNavigation();initAdminAccess();initContact();
+ MK.init().then(function(){projects=MK.published();renderProjects();renderAnalysis();}).catch(function(){if(grid)grid.innerHTML='<div class="empty-state">Projects could not be loaded. Please refresh the page.</div>';renderAnalysis();});
 })();
