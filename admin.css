@@ -192,3 +192,4 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .88em; 
   .mini-row .txt b { white-space: normal; }
   .mini-row .pill { margin-left: 88px; }
 }
+.hidden { display: none !important; }
