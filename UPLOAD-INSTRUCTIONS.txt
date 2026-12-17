@@ -1,30 +1,7 @@
-MISKUN — MAIN WEBSITE: DASHBOARD REFINEMENT
+MISKUN ADMIN ICON SIZE FIX
 
-Upload these files to the ROOT of the existing repository:
-REPLACE:
-- index.html
-- style.css
-- main.js
+Replace ONLY the existing admin.css file in the MISKUN MAIN WEBSITE GitHub repository with the admin.css included in this ZIP.
 
-ADD / REPLACE ASSETS:
-- hero-woman-reference.jpg
-- products-showcase.png
-- miskun-mark.svg
+This fix sets explicit dimensions for the generated SVG icons (.ic), preventing them from expanding to the browser's default SVG size. Existing dashboard layout, colors, login, database, API, and MISKUN ELECTRONICS are not changed.
 
-What changed:
-- Removed the duplicate dashboard link grid.
-- Enlarged the left dashboard navigation and added a visible label beside each icon.
-- Centered and slightly enlarged the orbit hub.
-- Removed public Admin links from the homepage navigation/dashboard. The existing login.html and admin files are untouched; the admin login remains available by its direct URL.
-
-Do NOT delete or replace:
-- theme.css
-- common.js
-- server.js
-- login.html
-- admin.html, admin.js, admin.css
-- project.html, project.js
-- package.json or backend/database settings
-
-Do NOT change the separate MISKUN ELECTRONICS website or its database.
-After upload, wait for Render deployment, then test the homepage, all six dashboard links, project loading, analysis, and contact form.
+After uploading, wait for Render to finish deploying, then refresh the admin page. If the old appearance remains, clear the browser cache or open the page in a private tab.

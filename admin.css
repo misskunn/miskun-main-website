@@ -193,3 +193,58 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .88em; 
   .mini-row .pill { margin-left: 88px; }
 }
 .hidden { display: none !important; }
+
+
+/* ===== MISKUN ADMIN ICON SIZE FIX =====
+   Keep generated SVG icons from using the browser's default 300x150 size.
+   This affects icons only; layout, colors, data and admin behavior stay unchanged.
+*/
+.ic {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  min-height: 18px;
+  max-width: 18px;
+  max-height: 18px;
+  flex: 0 0 18px;
+  vertical-align: middle;
+  overflow: visible;
+}
+.btn .ic,
+.icon-btn .ic {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  min-height: 18px;
+  max-width: 18px;
+  max-height: 18px;
+}
+.side-nav a .ic,
+.side-link .ic {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  max-width: 20px;
+  max-height: 20px;
+  flex-basis: 20px;
+}
+.sc .ico .ic {
+  width: 25px;
+  height: 25px;
+  min-width: 25px;
+  min-height: 25px;
+  max-width: 25px;
+  max-height: 25px;
+  flex-basis: 25px;
+}
+.banner .ic {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  max-width: 24px;
+  max-height: 24px;
+  flex-basis: 24px;
+}
