@@ -1,19 +1,23 @@
-MISKUN — MAIN WEBSITE
-Admin Login patch
+MISKUN — MAIN WEBSITE | ADMIN DASHBOARD FIX
 
-Included:
-- login.html
+ROOT CAUSE FOUND:
+The admin page uses class="modal hidden" on its Project and Confirmation dialogs.
+But the current style.css, admin.css, and theme.css do not define a .hidden rule.
+So the confirmation dialog is displayed immediately when the dashboard loads.
+Its title remains the default “Are you sure?”, and Confirm appears to do nothing
+because no confirmation callback has been opened.
 
-Apply:
-1. Unzip this package.
-2. In GitHub, open misskunn/miskun-main-website.
-3. Replace the repository's existing login.html with the included login.html.
-4. Commit the change.
-5. In Render, deploy the latest commit for miskun-main-website.
-6. Open /login.html in a private/incognito browser tab and test login.
+FIX:
+1. Open GitHub: misskunn/miskun-main-website
+2. Open admin.css and choose Edit.
+3. Go to the VERY END of admin.css.
+4. Paste the complete contents of miskun-admin-hidden-fix.css.
+5. Commit the change.
+6. In Render, deploy the latest commit.
+7. Open the site in a private/incognito tab and sign in again.
 
-Important:
-- This patch changes only the login page.
-- It does not change server.js, MongoDB, projects, messages, dashboard design, or the separate MISKUN ELECTRONICS website.
-- The login page does not load admin.js and contains no confirmation dialog.
-- If a confirmation popup still appears after this replacement and a fresh deploy, it is being triggered outside this login.html file and must be traced from the browser's deployed assets.
+This changes only CSS visibility for elements using .hidden.
+It does NOT modify server.js, login.html, admin.js, MongoDB, project data,
+admin credentials, contact messages, or MISKUN ELECTRONICS.
+
+This ZIP is a small targeted patch, not a complete website source ZIP.

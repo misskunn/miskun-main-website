@@ -1,0 +1,5 @@
+/* MISKUN Admin: ensure elements with .hidden are actually hidden.
+   This fixes the confirmation dialog appearing immediately on dashboard load. */
+.hidden {
+  display: none !important;
+}
